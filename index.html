@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>給你的一封信｜A Christmas Letter</title>
+<style>
+  :root{
+    --night:#101820;
+    --night2:#18232b;
+    --ink:#2c3334;
+    --muted:#8d9998;
+    --paper:#f1eee7;
+    --paper2:#e8e3d9;
+    --gold:#c5b18a;
+    --wine:#76565a;
+    --serif: "Iowan Old Style", "Baskerville", "Times New Roman", "Noto Serif TC", "Songti TC", serif;
+    --sans: "Helvetica Neue", "Noto Sans TC", "PingFang TC", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--night)}
+  body{margin:0;color:#f3f0e9;background:var(--night);font-family:var(--sans);overflow-x:hidden}
+  button,input,textarea{font:inherit}
+  button{cursor:pointer}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+  .ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:
+    radial-gradient(ellipse at 50% 42%,rgba(87,108,111,.18),transparent 48%),
+    radial-gradient(ellipse at 14% 82%,rgba(92,67,70,.15),transparent 34%),
+    linear-gradient(145deg,#0d151c 0%,#17232b 48%,#111a21 100%)}
+  .ambient:before,.ambient:after{content:"";position:absolute;border:1px solid rgba(202,190,162,.09);border-radius:50%;width:62vw;height:62vw;min-width:520px;min-height:520px;left:50%;top:48%;transform:translate(-50%,-50%)}
+  .ambient:after{width:78vw;height:78vw;min-width:680px;min-height:680px;border-color:rgba(202,190,162,.045)}
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.55}
+  .topbar{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;pointer-events:none}
+  .top-brand{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(234,231,220,.54);pointer-events:auto}
+  .sound{pointer-events:auto;display:flex;align-items:center;gap:9px;border:1px solid rgba(224,216,197,.2);background:rgba(15,23,29,.42);backdrop-filter:blur(14px);color:#e9e4d8;border-radius:99px;padding:9px 14px;font-size:11px;letter-spacing:.08em;transition:.25s}
+  .sound:hover{border-color:rgba(224,216,197,.5);background:rgba(33,43,48,.7)}
+  .sound .dot{width:6px;height:6px;border-radius:50%;background:#a9a28e;box-shadow:0 0 10px rgba(201,185,145,.7)}
+  .sound.playing .dot{background:#d4c49e;animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(212,196,158,0)}}
+  .hero{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:110px 24px 80px;text-align:center;transition:opacity .8s,transform .8s}
+  .hero-inner{width:min(100%,620px);position:relative}
+  .eyebrow{font-size:9px;letter-spacing:.42em;color:rgba(218,206,177,.64);text-transform:uppercase;margin:0 0 25px}
+  .hero h1{font-family:var(--serif);font-size:clamp(36px,6vw,64px);font-weight:400;letter-spacing:.12em;line-height:1.35;margin:0;color:#f0ede5;text-shadow:0 8px 40px rgba(0,0,0,.25)}
+  .hero-sub{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:rgba(230,225,212,.56);margin:18px 0 0;font-style:italic}
+  .envelope-wrap{width:230px;height:166px;margin:64px auto 38px;position:relative;perspective:900px;filter:drop-shadow(0 22px 35px rgba(0,0,0,.28))}
+  .envelope{position:absolute;inset:0;background:#d9d1c1;border-radius:3px;overflow:hidden;transform-style:preserve-3d}
+  .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.7%,rgba(130,119,99,.23) 50%,transparent 50.4%),linear-gradient(35deg,transparent 49.7%,rgba(130,119,99,.2) 50%,transparent 50.4%)}
+  .envelope:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:0;border-left:115px solid transparent;border-right:115px solid transparent;border-bottom:87px solid #c9bfad;filter:drop-shadow(0 -1px 1px rgba(76,70,58,.12))}
+  .flap{position:absolute;inset:0 0 auto;height:90px;background:#e7dfd0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s cubic-bezier(.2,.8,.2,1);z-index:3;backface-visibility:hidden}
+  .seal{position:absolute;z-index:4;left:50%;top:78px;transform:translateX(-50%);width:31px;height:31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9b7770,#684b4d 75%);box-shadow:0 2px 6px rgba(45,31,31,.25);display:grid;place-items:center;color:#d9c7ad;font-family:var(--serif);font-size:13px}
+  .envelope.open .flap{transform:rotateX(180deg)}
+  .envelope.open .seal{opacity:0;transition:opacity .25s}
+  .open-btn{border:0;background:transparent;color:#e7dfcf;padding:12px 20px;font-family:var(--serif);font-size:14px;letter-spacing:.18em;position:relative}
+  .open-btn:after{content:"";position:absolute;left:20px;right:20px;bottom:5px;height:1px;background:rgba(208,190,151,.5);transform:scaleX(.4);transition:transform .35s}
+  .open-btn:hover:after{transform:scaleX(1)}
+  .hint{font-size:9px;letter-spacing:.18em;color:rgba(230,225,212,.32);margin-top:19px}
+  .hero.opening{opacity:0;transform:translateY(-24px);pointer-events:none}
+  .letter-stage{position:relative;z-index:3;min-height:100vh;padding:8vh 22px 14vh;display:none;opacity:0;transform:translateY(28px);transition:opacity 1.2s,transform 1.2s}
+  .letter-stage.visible{display:block}
+  .letter-stage.revealed{opacity:1;transform:translateY(0)}
+  .paper{position:relative;width:min(100%,790px);margin:0 auto;color:var(--ink);background:
+    radial-gradient(ellipse at 0% 0%,rgba(255,255,255,.44),transparent 42%),
+    linear-gradient(135deg,var(--paper),#f4f1eb 54%,var(--paper2));
+    box-shadow:0 28px 90px rgba(0,0,0,.28),0 2px 7px rgba(0,0,0,.12);padding:clamp(34px,7vw,76px) clamp(27px,8vw,92px) 52px;}
+  .paper:before{content:"";position:absolute;inset:12px;border:1px solid rgba(131,111,82,.15);pointer-events:none}
+  .paper:after{content:"";position:absolute;left:50%;top:0;width:1px;height:100%;background:linear-gradient(transparent,rgba(120,104,80,.035),transparent);pointer-events:none}
+  .letter-kicker{font-size:9px;color:#9a8b73;letter-spacing:.32em;text-align:center;text-transform:uppercase;margin-bottom:20px}
+  .letter-title{font-family:var(--serif);font-size:clamp(26px,4vw,38px);font-weight:400;letter-spacing:.12em;text-align:center;color:#394044;margin:0 0 13px;line-height:1.5}
+  .letter-rule{height:1px;width:48px;background:#b7a17d;margin:25px auto 43px;position:relative}
+  .letter-rule:after{content:"✧";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);background:var(--paper);padding:0 8px;color:#a18c69;font-size:12px}
+  .letter-body{font-family:var(--serif);font-size:clamp(16px,2vw,18px);line-height:2.2;letter-spacing:.045em;color:#434849;white-space:pre-wrap;line-break:strict;word-break:normal;overflow-wrap:break-word;text-wrap:pretty;min-height:160px;position:relative;z-index:1}
+  .letter-body p{margin:0 0 1.45em}
+  .signature{margin-top:52px;text-align:right;font-family:var(--serif);color:#6e6860;font-size:16px;line-height:2}
+  .signature .signoff{font-style:italic;color:#9a8a70;font-size:13px;letter-spacing:.08em}
+  .postscript{margin:44px auto 0;text-align:center;color:#98876e;font-family:var(--serif);font-size:12px;letter-spacing:.1em}
+  .postscript button{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;padding:8px 12px;border-bottom:1px solid rgba(152,135,110,.35)}
+  .postscript-note{max-width:430px;margin:14px auto 0;line-height:1.9;color:#726a5d;white-space:pre-line;line-break:strict;overflow-wrap:break-word;text-wrap:pretty;opacity:0;max-height:0;overflow:hidden;transition:opacity .6s,max-height .6s}
+  .secret-heading{font-size:12px;letter-spacing:.1em;line-height:1.9;color:#98876e}
+  .secret-lock{display:flex;gap:8px;justify-content:center;max-width:390px;margin:17px auto 0}
+  .secret-lock input{min-width:0;flex:1;border:1px solid rgba(152,135,110,.36);border-radius:2px;background:rgba(255,255,255,.28);padding:11px 12px;color:#4d4b45;font-family:var(--serif);font-size:14px;outline:none}
+  .secret-lock input::placeholder{color:rgba(114,106,93,.55)}
+  .secret-lock input:focus{border-color:rgba(152,135,110,.78)}
+  .secret-lock button{border:1px solid rgba(152,135,110,.42);background:rgba(152,135,110,.1);color:#776b58;padding:0 16px;font-family:var(--serif);font-size:12px;letter-spacing:.08em}
+  .secret-feedback{min-height:20px;margin-top:9px;font-size:11px;color:#8a7770;letter-spacing:.04em}
+  .postscript-note.show{opacity:1;max-height:260px}
+  .endmark{text-align:center;margin:64px 0 0;color:#9d8b6b;font-family:var(--serif);font-size:12px;letter-spacing:.22em}
+  .endmark span{display:block;font-size:18px;margin-bottom:12px;color:#a58d69}
+  .letter-footer{position:relative;z-index:3;text-align:center;padding:36px 16px 50px;color:rgba(225,219,204,.4);font-size:9px;letter-spacing:.24em}
+  .back-link{border:1px solid rgba(224,216,197,.17);background:rgba(18,26,32,.45);color:rgba(233,228,216,.72);border-radius:99px;padding:10px 17px;font-size:10px;letter-spacing:.12em;margin-top:20px;transition:.25s}
+  .back-link:hover{border-color:rgba(224,216,197,.45);color:#eee8da}
+  .caption{position:fixed;z-index:35;left:50%;bottom:36px;transform:translate(-50%,14px);width:min(calc(100% - 40px),700px);text-align:center;padding:13px 20px;border:1px solid rgba(239,234,221,.12);background:rgba(18,26,32,.28);backdrop-filter:blur(15px);border-radius:4px;color:rgba(245,241,231,.76);font-family:var(--serif);letter-spacing:.055em;line-height:1.75;opacity:0;pointer-events:none;transition:opacity .8s,transform .8s}
+  .caption-ja{font-size:15px;color:rgba(249,246,237,.88);letter-spacing:.06em;line-height:1.65}
+  .caption-zh{margin-top:3px;font-family:var(--sans);font-size:12px;color:rgba(216,204,176,.82);letter-spacing:.045em;line-height:1.55}
+  .caption-single{font-size:14px;color:rgba(245,241,231,.82)}
+  .caption.show{opacity:1;transform:translate(-50%,0)}
+  .caption.hidden{display:none}
+  .tools{position:fixed;z-index:32;right:25px;bottom:24px;display:flex;gap:8px;align-items:center}
+  .tool-btn{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(224,216,197,.18);border-radius:50%;background:rgba(15,23,29,.46);backdrop-filter:blur(12px);color:rgba(238,232,219,.75);font-size:14px;transition:.2s}
+  .tool-btn:hover,.tool-btn.active{border-color:rgba(224,216,197,.5);color:#f2ead8;background:rgba(39,48,51,.76)}
+  .scroll-progress{position:fixed;z-index:31;top:0;left:0;width:0;height:1px;background:linear-gradient(90deg,#9d8b6b,#d4c5a7);box-shadow:0 0 8px rgba(212,197,167,.5)}
+  @media(max-width:600px){
+    .topbar{padding:16px 17px}.top-brand{font-size:8px;letter-spacing:.2em}.sound{padding:8px 11px;font-size:10px}
+    .envelope-wrap{margin-top:52px;width:205px;height:148px}.envelope:after{border-left-width:102px;border-right-width:102px;border-bottom-width:78px}
+    .flap{height:80px}.seal{top:69px}
+    .letter-stage{padding:5vh 12px 10vh}.paper{padding:39px 26px 38px}.letter-body{font-size:16px;line-height:2.05}
+    .tools{right:15px;bottom:15px}.caption{bottom:68px;width:calc(100% - 28px);padding:11px 13px}
+  }
+
+  /* Subtle warm fairy lights in the upper corners. */
+  .fairy-lights{position:fixed;z-index:4;top:68px;left:22px;right:22px;height:42px;pointer-events:none;display:flex;justify-content:space-between;overflow:visible}
+  .light-run{position:relative;width:148px;height:36px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 8px}
+  .light-run:before{content:"";position:absolute;left:2px;right:2px;top:2px;height:17px;border-top:1px solid rgba(205,190,158,.34);border-radius:50%}
+  .light-run i{position:relative;z-index:1;display:block;width:7px;height:10px;margin-top:8px;border-radius:50% 50% 45% 45%;background:rgba(224,199,145,.82);box-shadow:0 0 5px 1px rgba(224,199,145,.32),0 0 12px rgba(224,199,145,.22);animation:fairyGlow 3.4s ease-in-out infinite}
+  .light-run i:nth-child(2n){margin-top:12px;animation-delay:.8s;background:rgba(218,207,177,.78)}
+  .light-run i:nth-child(3n){animation-delay:1.6s}
+  .light-run.right i:nth-child(2n+1){animation-delay:1.1s}
+  .light-run.right i:nth-child(3n){animation-delay:2s}
+  @keyframes fairyGlow{0%,100%{opacity:.42;filter:brightness(.85);box-shadow:0 0 4px 1px rgba(224,199,145,.2)}48%{opacity:.98;filter:brightness(1.2);box-shadow:0 0 7px 2px rgba(224,199,145,.5),0 0 15px rgba(224,199,145,.25)}58%{opacity:.66}}
+  #creatorBody{min-height:190px}
+
+  .timeline-box{margin:14px 0 4px;padding:13px;border:1px solid rgba(152,135,110,.25);background:rgba(255,255,255,.35);border-radius:4px}
+  .timeline-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#665d50;font-size:11px;margin-bottom:10px}
+  .timeline-head span{font-variant-numeric:tabular-nums;color:#8d806a}
+  .timeline-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .timeline-controls button,.timeline-actions button{border:1px solid rgba(140,121,91,.42);background:rgba(152,135,110,.12);color:#695f50;padding:9px 10px;font-size:11px;border-radius:3px}
+  #timelineCurrentTime{font-size:12px;font-variant-numeric:tabular-nums;color:#756956}
+  #timelineSeek{width:100%;margin:12px 0 2px;accent-color:#8e7a5c}
+  .timeline-instruction{margin:8px 0!important}
+  .timeline-next{font-size:11px;line-height:1.7;color:#6f6556;margin:8px 0}
+  .timeline-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .timeline-actions button{flex:1;min-width:80px}
+  @media(max-width:600px){.caption-ja{font-size:13px}.caption-zh{font-size:11px}.timeline-actions button{padding:10px 6px}}
+
+
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+  .zhuyin-pad{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto 0;max-width:350px}
+  .zhuyin-pad button{min-width:37px;height:34px;border:1px solid rgba(152,135,110,.28);background:rgba(255,255,255,.22);color:#766b59;border-radius:3px;font-family:var(--serif);font-size:13px;padding:0 9px}
+  .zhuyin-pad button:active{background:rgba(152,135,110,.2)}
+  .creator-toggle{display:none;width:37px;height:37px;place-items:center;border:1px solid rgba(224,216,197,.18);border-radius:50%;background:rgba(15,23,29,.46);backdrop-filter:blur(12px);color:rgba(238,232,219,.8);font-size:14px}
+  body.creator-mode .creator-toggle{display:grid}
+  .creator-panel{display:none;position:fixed;z-index:80;top:74px;right:18px;width:min(410px,calc(100vw - 36px));max-height:calc(100svh - 94px);overflow:auto;padding:22px;background:rgba(239,235,226,.97);color:#3e4140;border:1px solid rgba(190,175,147,.45);box-shadow:0 18px 60px rgba(0,0,0,.34);backdrop-filter:blur(22px);border-radius:5px}
+  body.creator-mode .creator-panel.open{display:block}
+  .creator-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .creator-head h2{margin:0;font:400 19px var(--serif);letter-spacing:.08em;color:#394044}
+  .creator-close{border:0;background:transparent;color:#756b5c;font-size:21px;padding:2px 6px}
+  .creator-intro{font-size:11px;line-height:1.8;color:#817967;margin:0 0 16px}
+  .creator-field{display:block;margin:14px 0 0;font-size:11px;letter-spacing:.05em;color:#746a59}
+  .creator-field span{display:block;margin-bottom:7px}
+  .creator-field input,.creator-field textarea{display:block;width:100%;border:1px solid rgba(152,135,110,.35);border-radius:3px;background:rgba(255,255,255,.55);padding:10px 11px;color:#3e4140;font:13px/1.7 var(--sans);outline:none;resize:vertical}
+  .creator-field textarea{min-height:92px}
+  .creator-field input:focus,.creator-field textarea:focus{border-color:#a18c69}
+  .creator-hint{font-size:10px;line-height:1.7;color:#948873;margin:7px 0 0}
+  .creator-actions{display:flex;gap:8px;margin-top:18px}
+  .creator-actions button{flex:1;border:1px solid rgba(140,121,91,.42);background:rgba(152,135,110,.12);color:#695f50;padding:11px 9px;font-size:11px;letter-spacing:.04em;border-radius:3px}
+  .creator-actions button.primary{background:#77675c;color:#f5f0e7;border-color:#77675c}
+  .creator-status{min-height:18px;margin:10px 0 0;color:#8a7966;font-size:10px;line-height:1.6}
+  body.creator-mode .tools{right:15px;bottom:15px}
+  @media(max-width:600px){
+    .creator-panel{top:65px;right:10px;left:10px;width:auto;max-height:calc(100svh - 78px);padding:18px}
+    .creator-actions{flex-direction:column}
+    .fairy-lights{top:66px;left:10px;right:10px}.light-run{width:112px;padding:0 5px}.light-run i{width:6px;height:8px}
+    .secret-lock{gap:8px}
+    .secret-lock button{min-height:41px}
+    .zhuyin-pad{gap:5px}
+  }
+
+</style>
+</head>
+<body class="">
+<div class="ambient" aria-hidden="true"></div>
+<div class="fairy-lights" aria-hidden="true">
+  <div class="light-run left"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="light-run right"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<canvas id="snow" aria-hidden="true" width="2560" height="1271" style="width: 2560px; height: 1271px;"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" style="width: 0%;"></div>
+
+<header class="topbar">
+  <div class="top-brand">A little letter · Christmas 2026</div>
+  <button class="sound" id="musicButton" type="button" title="播放／暫停背景音樂">
+    <span class="dot"></span><span id="musicLabel">播放背景音樂</span>
+  </button>
+  <audio id="audio" loop="" preload="metadata" src="./background.mp3"></audio>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">December · A quiet kind of Christmas</p>
+      <h1 id="coverTitle">給小麓的一封信</h1>
+      <p class="hero-sub">For the one I hold dear.</p>
+      <div class="envelope-wrap" aria-hidden="true">
+        <div class="envelope" id="envelope">
+          <div class="flap"></div>
+          <div class="seal">✧</div>
+        </div>
+      </div>
+      <button class="open-btn" id="openLetter">拆開這封信</button>
+      <div class="hint">A QUIET MOMENT · JUST FOR YOU</div>
+    </div>
+  </section>
+
+  <section class="letter-stage" id="letterStage" aria-label="信件正文">
+    <article class="paper">
+      <div class="letter-kicker">A letter for you · 25 December</div>
+      <h2 class="letter-title" id="letterGreeting">親愛的小麓</h2>
+      <div class="letter-rule"></div>
+
+      <div class="letter-body" id="letterBody">春始，島嶼上迎來了兩位旅人。
+
+那是一座四面環海的島嶼，中央卻有一片湖泊。
+
+清澈湖面收藏著天空、雲朵，偶爾有風吹過，將岸邊的樹影吹得模糊。
+
+他們彼此住在島的兩端，中間隔著湖泊。
+
+起初，他們只是偶爾能在岸邊注意到彼此。
+
+有時一個人會揮揮手，另一個人便點點頭；
+
+有時一個人會呆坐在岸邊很久，另一個人也會在岸邊盯著他。
+
+無論彼此怎麼呼喊，湖面依舊平靜，最後只剩下風掠過耳旁，依舊聽不到。
+
+於是，他們開始開始用動作表達。
+
+岸邊放下石頭，對岸也便放下一顆；撿起一朵花，隔天便會在對岸見到另一朵。
+
+一顆石頭、一朵花，甚至只是某個不經意的行為，都成為傳遞情感的方式。
+
+當然也並非每次都能理解，有時伸展手臂被認為告別；久久的等待，只是因為對方恰好疲憊。
+
+但是，他們似乎並不介意，也開始習慣每天望向對方。
+
+畢竟，在島上能夠遇到能夠為彼此駐足的人，已經相當難得。
+
+春末，他們各自在岸邊立起木樁，用一條繩子拴住容易被風吹走的物品。
+
+我想，他們也是為了讓某些東西，能夠在風中多停留一會。
+
+
+
+夏日來的很快。
+
+赤日當頭，湖面泛起粼粼波光，偶爾的微風，帶走些許炎熱。
+
+兩人已不像最初那樣生澀，也漸漸熟悉了彼此。
+
+開始記住了對方的習慣，什麼時候該揮手、等待。
+
+即使沒有得到回應，也會為了對方多等一會。
+
+他們依舊聽不到彼此，但有些默契是不需要經過言語、約定才形成。
+
+漸漸的，對方的存在，成了尋常日子裡理所當然的一部分。
+
+有天，在湖畔木樁損壞了。
+
+其中一個人花費了許久，卻沒有得到進展，另外一個人看見後，又將幾塊木板搬到岸邊比劃。
+
+隔著湖泊，兩人比劃許久，偶爾弄錯，偶爾放棄又重新嘗試。
+
+直至夕陽沒入海平面，才終於恢復當初。
+
+那天之後，他們偶爾會在相同的午後坐在湖邊，其實也沒什麼特別的。
+
+只是看著對方的身影，便覺得漫長的日子，又多了些值得期待的事情。
+
+原來，在尋常的日子裡，僅僅知道有個人陪著自己看著同一片天空，也是一件值得珍惜的事。
+
+
+
+樹梢染上金黃，樹葉也沿著岸邊飄落，曾經充滿晴空的湖面也在暮色中沉澱。
+
+日照縮短了，風也比之前更冷了一些，兩個人之間，也有了一絲變化。
+
+有時，其中一人會在屋裡待上整天，不像平常出現在岸邊。
+
+另外一個人偶爾試著呼喊、揮手，然而，並不是每次都能夠得到回應。
+
+他曾經猜測過許多原因，也試著尋找答案。
+
+後來，他們學著接受一些事情，不是所有行為都有明確的意思，也不是每次等待都能得到答案。
+
+入秋後，他們在各自的小屋旁搭起遮風棚，還準備了燈具、一些布料，以應付到來的寒冬。
+
+他們依然會在熟悉的時間走向岸邊，只是偶爾多帶一盞燈，多停留一些時間。
+
+秋末，望向湖邊，已經結起薄霜。
+
+冬天似乎就要到了。
+
+
+
+雪落下時，湖面結冰了。
+
+起初只是岸邊的白霜，後來逐漸向中央蔓延，原本平靜的湖水，凝固成一片銀白的原野。
+
+兩個人站在岸邊，望著那片從未踏足的湖泊。
+
+這次，似乎不需要再隔著遙遠的距離了，或許是等待了太久抑或是終於有機會了。
+
+其中一個人試探性踏上冰面，腳下傳來細微的響聲。
+
+他停了下來確認冰面，才繼續向前；對方猶豫了一會，也走了出來。
+
+兩個人走得很慢，偶爾停下腳步，確認彼此的安全。
+
+漫長的距離，在一步步間逐漸縮短。
+
+從春天只能看見彼此輪廓；夏天的對於彼此的理解、默契；再到秋天那些難以言明的沉默。
+
+原來不知不覺已經走過了那麼長的一段路，終於，他們在湖心相遇。
+
+他們第一次擁抱了彼此，不必隔著湖水以及無法傳遞的心聲。
+
+只是命運總喜歡留下些與意外，清脆的響聲，從腳下傳來。
+
+冰面出現了細長裂紋，隨後迅速蔓延，還來不及反應，平整的冰面驟然塌陷。
+
+其中一人墜入了冰冷的湖水，另外一個人趴在邊面上，試著伸手抓住對方，卻也聽見持續崩裂的聲音。
+
+短暫的慌亂過後，他想起了被岸邊收好的東西。
+
+春天留下的繩子、夏天修整過的木樁。
+
+曾經平凡不起眼的物品，成為此刻唯一能夠依靠的東西。
+
+他匆忙回到岸邊，將繩子取出，重新固定在木樁上。
+
+他將繩子朝湖心拋去。
+
+第一次：落空。
+
+第二次：依舊沒有接住。
+
+湖水逐漸模糊了視線，寒意也正侵蝕著意志，時間也變得格外漫長。
+
+直至第三次，繩子的另一端終於傳來了微弱的拉扯。
+
+他沒有猶豫，緊緊握住繩子。
+
+冰面仍在崩裂，寒風也沒有停歇。
+
+但是這次，他們抓住了彼此能夠拯救對方的東西，那個身影回到了岸上。
+
+他將衣物批在她的肩上，兩個人看著彼此，都沒有說話。
+
+他們靠得很近，過了許久，才緩緩起身。
+
+
+
+冬天並未因為那場意外而結束，湖面依舊結著冰，裂痕依然留在冰層。
+
+他們坐在岸邊，依偎著彼此。
+
+有時候一起在屋簷旁，看著雪花落在冰面。
+
+有時候兩個人一起待在屋內，看著彼此的臉龐。
+
+偶爾也有不太順遂的日子，但是他們不再認為，每一道裂痕都必須要立刻填補，每一段沉默都需要解釋。
+
+後來，雪停了，陽光重新照在島嶼上，樹梢也冒出新芽。
+
+冰面開始融化，春天又來了。
+
+那片湖泊依然存在，依舊寬闊、深邃。
+
+只是這次，他們不在急著穿越它，他們沿著湖畔，一起走向遠方。
+
+偶爾駐足，看看湖面，看看彼此。
+
+春天的繩子、夏天修整的木樁，依舊留在原處。
+
+秋天留下的燈具，仍然能在夜裡亮起微弱的光芒。
+
+曾經陪伴他們度過四季的事物，並沒有因為冬天到來而失去意義。
+
+或許，明年還用得上。</div>
+
+      <div class="signature">
+        <div class="signoff">With all my tenderness,</div>
+        <div id="signatureName">W</div>
+      </div>
+
+      <div class="postscript">
+        <div class="secret-heading">P.S.　最後，還有一個只屬於我們的小暗號。</div>
+        <div class="secret-lock">
+          <input id="secretInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入屬於我們的注音暗號" aria-label="輸入祕密短語" value="">
+          <button type="button" id="secretUnlock">解鎖</button>
+        </div>
+        <div class="zhuyin-pad" aria-label="注音輸入按鍵">
+          <button type="button" data-key="ㄨ">ㄨ</button>
+          <button type="button" data-key="ㄛ">ㄛ</button>
+          <button type="button" data-key="ㄞ">ㄞ</button>
+          <button type="button" data-key="ㄋ">ㄋ</button>
+          <button type="button" data-key="ㄧ">ㄧ</button>
+          <button type="button" data-key="backspace">⌫</button>
+          <button type="button" data-key="clear">清除</button>
+        </div>
+        <div class="secret-feedback" id="secretFeedback" aria-live="polite"></div>
+        <div class="postscript-note" id="psNote">謝謝你出現在我的生活裡，聖誕節快樂，我愛妳。</div>
+      </div>
+      <div class="endmark"><span>✧</span>END OF THIS LETTER</div>
+    </article>
+    <div class="letter-footer">
+      SOME WORDS ARE MEANT TO BE KEPT CLOSE.
+      <br>
+      <button class="back-link" id="backToCover">回到信封</button>
+    </div>
+  </section>
+</main>
+
+<div class="caption hidden" id="caption" aria-live="polite"></div>
+<div class="tools">
+  <button class="tool-btn" id="captionToggle" type="button" title="顯示／隱藏懸浮字幕" aria-label="顯示或隱藏懸浮字幕">Aa</button>
+  
+</div>
+
+
+
+<script type="application/json" id="letterConfig">{
+  "recipientName": "小麓",
+  "body": "春始，島嶼上迎來了兩位旅人。\n\n那是一座四面環海的島嶼，中央卻有一片湖泊。\n\n清澈湖面收藏著天空、雲朵，偶爾有風吹過，將岸邊的樹影吹得模糊。\n\n他們彼此住在島的兩端，中間隔著湖泊。\n\n起初，他們只是偶爾能在岸邊注意到彼此。\n\n有時一個人會揮揮手，另一個人便點點頭；\n\n有時一個人會呆坐在岸邊很久，另一個人也會在岸邊盯著他。\n\n無論彼此怎麼呼喊，湖面依舊平靜，最後只剩下風掠過耳旁，依舊聽不到。\n\n於是，他們開始開始用動作表達。\n\n岸邊放下石頭，對岸也便放下一顆；撿起一朵花，隔天便會在對岸見到另一朵。\n\n一顆石頭、一朵花，甚至只是某個不經意的行為，都成為傳遞情感的方式。\n\n當然也並非每次都能理解，有時伸展手臂被認為告別；久久的等待，只是因為對方恰好疲憊。\n\n但是，他們似乎並不介意，也開始習慣每天望向對方。\n\n畢竟，在島上能夠遇到能夠為彼此駐足的人，已經相當難得。\n\n春末，他們各自在岸邊立起木樁，用一條繩子拴住容易被風吹走的物品。\n\n我想，他們也是為了讓某些東西，能夠在風中多停留一會。\n\n\n\n夏日來的很快。\n\n赤日當頭，湖面泛起粼粼波光，偶爾的微風，帶走些許炎熱。\n\n兩人已不像最初那樣生澀，也漸漸熟悉了彼此。\n\n開始記住了對方的習慣，什麼時候該揮手、等待。\n\n即使沒有得到回應，也會為了對方多等一會。\n\n他們依舊聽不到彼此，但有些默契是不需要經過言語、約定才形成。\n\n漸漸的，對方的存在，成了尋常日子裡理所當然的一部分。\n\n有天，在湖畔木樁損壞了。\n\n其中一個人花費了許久，卻沒有得到進展，另外一個人看見後，又將幾塊木板搬到岸邊比劃。\n\n隔著湖泊，兩人比劃許久，偶爾弄錯，偶爾放棄又重新嘗試。\n\n直至夕陽沒入海平面，才終於恢復當初。\n\n那天之後，他們偶爾會在相同的午後坐在湖邊，其實也沒什麼特別的。\n\n只是看著對方的身影，便覺得漫長的日子，又多了些值得期待的事情。\n\n原來，在尋常的日子裡，僅僅知道有個人陪著自己看著同一片天空，也是一件值得珍惜的事。\n\n\n\n樹梢染上金黃，樹葉也沿著岸邊飄落，曾經充滿晴空的湖面也在暮色中沉澱。\n\n日照縮短了，風也比之前更冷了一些，兩個人之間，也有了一絲變化。\n\n有時，其中一人會在屋裡待上整天，不像平常出現在岸邊。\n\n另外一個人偶爾試著呼喊、揮手，然而，並不是每次都能夠得到回應。\n\n他曾經猜測過許多原因，也試著尋找答案。\n\n後來，他們學著接受一些事情，不是所有行為都有明確的意思，也不是每次等待都能得到答案。\n\n入秋後，他們在各自的小屋旁搭起遮風棚，還準備了燈具、一些布料，以應付到來的寒冬。\n\n他們依然會在熟悉的時間走向岸邊，只是偶爾多帶一盞燈，多停留一些時間。\n\n秋末，望向湖邊，已經結起薄霜。\n\n冬天似乎就要到了。\n\n\n\n雪落下時，湖面結冰了。\n\n起初只是岸邊的白霜，後來逐漸向中央蔓延，原本平靜的湖水，凝固成一片銀白的原野。\n\n兩個人站在岸邊，望著那片從未踏足的湖泊。\n\n這次，似乎不需要再隔著遙遠的距離了，或許是等待了太久抑或是終於有機會了。\n\n其中一個人試探性踏上冰面，腳下傳來細微的響聲。\n\n他停了下來確認冰面，才繼續向前；對方猶豫了一會，也走了出來。\n\n兩個人走得很慢，偶爾停下腳步，確認彼此的安全。\n\n漫長的距離，在一步步間逐漸縮短。\n\n從春天只能看見彼此輪廓；夏天的對於彼此的理解、默契；再到秋天那些難以言明的沉默。\n\n原來不知不覺已經走過了那麼長的一段路，終於，他們在湖心相遇。\n\n他們第一次擁抱了彼此，不必隔著湖水以及無法傳遞的心聲。\n\n只是命運總喜歡留下些與意外，清脆的響聲，從腳下傳來。\n\n冰面出現了細長裂紋，隨後迅速蔓延，還來不及反應，平整的冰面驟然塌陷。\n\n其中一人墜入了冰冷的湖水，另外一個人趴在邊面上，試著伸手抓住對方，卻也聽見持續崩裂的聲音。\n\n短暫的慌亂過後，他想起了被岸邊收好的東西。\n\n春天留下的繩子、夏天修整過的木樁。\n\n曾經平凡不起眼的物品，成為此刻唯一能夠依靠的東西。\n\n他匆忙回到岸邊，將繩子取出，重新固定在木樁上。\n\n他將繩子朝湖心拋去。\n\n第一次：落空。\n\n第二次：依舊沒有接住。\n\n湖水逐漸模糊了視線，寒意也正侵蝕著意志，時間也變得格外漫長。\n\n直至第三次，繩子的另一端終於傳來了微弱的拉扯。\n\n他沒有猶豫，緊緊握住繩子。\n\n冰面仍在崩裂，寒風也沒有停歇。\n\n但是這次，他們抓住了彼此能夠拯救對方的東西，那個身影回到了岸上。\n\n他將衣物批在她的肩上，兩個人看著彼此，都沒有說話。\n\n他們靠得很近，過了許久，才緩緩起身。\n\n\n\n冬天並未因為那場意外而結束，湖面依舊結著冰，裂痕依然留在冰層。\n\n他們坐在岸邊，依偎著彼此。\n\n有時候一起在屋簷旁，看著雪花落在冰面。\n\n有時候兩個人一起待在屋內，看著彼此的臉龐。\n\n偶爾也有不太順遂的日子，但是他們不再認為，每一道裂痕都必須要立刻填補，每一段沉默都需要解釋。\n\n後來，雪停了，陽光重新照在島嶼上，樹梢也冒出新芽。\n\n冰面開始融化，春天又來了。\n\n那片湖泊依然存在，依舊寬闊、深邃。\n\n只是這次，他們不在急著穿越它，他們沿著湖畔，一起走向遠方。\n\n偶爾駐足，看看湖面，看看彼此。\n\n春天的繩子、夏天修整的木樁，依舊留在原處。\n\n秋天留下的燈具，仍然能在夜裡亮起微弱的光芒。\n\n曾經陪伴他們度過四季的事物，並沒有因為冬天到來而失去意義。\n\n或許，明年還用得上。",
+  "signature": "W",
+  "secretPhrase": "ㄨㄛˇㄞˋㄋㄧˇ",
+  "secretMessage": "謝謝你出現在我的生活裡，聖誕節快樂，我愛妳。\n希望可以聽一下這首歌！我還有準備歌詞 ( ⸝⸝･̆⤚･̆⸝⸝)",
+  "captionsLrc": "[00:13.26] 君の毎日に　僕は似合わないかな ||| 你的每一天  我好像是不適合呢\n[00:21.70] 白い空から雪が落ちた ||| 從雪白的天空 雪落下了\n[00:27.60] 別に良いさと　吐き出したため息が ||| 其實無所謂啊  吐出的嘆息\n[00:35.30] 少し残って　寂しそうに消えた ||| 稍微地留下了  像是寂寞一般地消失了\n[00:41.46] 君の街にも　降っているかな ||| 在你的街道上  有下著雪嗎\n[00:52.50] あぁ今隣で ||| 啊啊現在在旁邊的\n[00:55.35] 雪が綺麗と笑うのは君がいい ||| 是笑著說雪真漂亮的你就好了\n[01:01.62] でも寒いねって嬉しそうなのも ||| 但是很冷呢看起很開心的這麼說著的也是\n[01:08.26] 転びそうになって掴んだ手のその先で ||| 在快要跌倒時抓著的那雙手的那之後\n[01:14.94] ありがとうって楽しそうなのも ||| 說著謝謝 看起來很開心的也是\n[01:20.30] それも君がいい ||| 那都是你的話就好了\n[01:29.30] 気づけばあたりは　ほとんどが白く染まって ||| 發現的時候  周圍幾乎已經都被染成白色了\n[01:36.90] 散らかってた事　忘れてしまいそう ||| 那些散亂的事情  像是快忘記一般\n[01:43.18] 意外と積もったねと　メールを送ろうとして ||| 出乎意料的積了很多呢  原本想要這麼傳信件給你\n[01:50.80] 打ちかけのまま　ポケットに入れた ||| 就這麼沒有傳出的  收回了口袋\n[01:56.78] 好まれるような ||| 希望能被喜歡上一般\n[02:03.20] 強く優しい僕に　変われないかな ||| 堅強又溫柔的我  能改變嗎\n[02:10.55] 雪が綺麗と笑うのは君がいい ||| 是笑著說雪真漂亮的你就好了\n[02:17.20] 出しかけた答え胸が痛くて ||| 得出的答案讓胸口疼痛著\n[02:23.76] 渡し方もどこに捨てればいいかもわからずに ||| 送出的方法和該捨棄在哪裡也都不知的\n[02:30.38] 君から見えてる景色に ||| 從你那邊看到的景色\n[02:35.84] ただ怯えているんだ ||| 只是感到畏懼而已\n[02:41.10] 思えばどんな映画を観たって ||| 這麼想起不論看了什麼樣的電影\n[02:45.00] どんな小説や音楽だって ||| 怎麼的小說或音樂\n[02:48.85] そのヒロインに重ねてしまうのは君だよ ||| 會和女主角重疊著的都是你啊\n[02:55.65] 行ってみたい遠い場所で見たい夜空も ||| 想要去的遙遠的地方想看的星空也\n[03:01.55] 隣に描くのはいつでも ||| 在身旁描繪著的 不論何時\n[03:09.10] 見慣れたはずの　街がこんなにも ||| 明明應該看習慣的  街道卻變了個樣\n[03:20.30] 馬鹿だなぁ僕は ||| 真是笨蛋啊 我啊\n[03:24.43] 君の街に白い雪が降った時 ||| 你的街道降下雪白的雪的時候\n[03:31.31] 君は誰に会いたくなるんだろう ||| 你會想要去見誰呢\n[03:38.30] 雪が綺麗だねって誰に言いたくなるんだろう ||| 雪真漂亮呢 會想對誰這麼說著呢\n[03:44.65] 僕は　やっぱり僕は ||| 我啊 果然我啊\n[03:52.20] 雪が綺麗と笑うのは君がいい ||| 是笑著說雪真漂亮的你就好了\n[03:59.10] でも寒いねって嬉しそうなのも ||| 但是很冷呢看起很開心的這麼說著的也是\n[04:05.20] 転びそうになって掴んだ手のその先で ||| 在快要跌倒時抓著的那雙手的那之後\n[04:12.10] ありがとうって楽しそうなのも ||| 說著謝謝 看起來很開心的也是\n[04:17.55] 全部君がいい ||| 全部都是你就好了"
+}</script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const hero = $('hero');
+  const envelope = $('envelope');
+  const stage = $('letterStage');
+  const audio = $('audio');
+  const musicButton = $('musicButton');
+  const musicLabel = $('musicLabel');
+  const caption = $('caption');
+
+  // Music file is packaged beside this HTML as background.mp3.
+  const DEFAULT_MUSIC = './background.mp3';
+  const configNode = $('letterConfig');
+  let config = JSON.parse(configNode.textContent || '{}');
+  let secretPhrase = config.secretPhrase || '';
+  let secretMessage = config.secretMessage || '';
+  const BODY_PLACEHOLDER = '（請在寄件前設定中貼上信件正文。）';
+  $('letterBody').textContent = config.body || BODY_PLACEHOLDER;
+  $('signatureName').textContent = config.signature || '你的名字';
+  const initialRecipientName = (config.recipientName || '你').trim() || '你';
+  $('coverTitle').textContent = `給${initialRecipientName}的一封信`;
+  $('letterGreeting').textContent = `親愛的${initialRecipientName}`;
+  audio.src = DEFAULT_MUSIC;
+  audio.volume = 0.342;
+  let timedCaptions = parseLrc(config.captionsLrc || '');
+  let captionVisible = false;
+  let activeCaptionText = '';
+  let captionHideTimer = null;
+
+  $('openLetter').addEventListener('click', () => {
+    // 手機瀏覽器通常要求先有使用者操作；把播放綁在「拆開這封信」的點擊上。
+    audio.play().then(() => {
+      musicLabel.textContent = '正在播放音樂';
+    }).catch(() => {
+      musicLabel.textContent = '點擊播放音樂';
+    });
+    envelope.classList.add('open');
+    window.setTimeout(() => {
+      hero.classList.add('opening');
+      stage.classList.add('visible');
+      requestAnimationFrame(() => stage.classList.add('revealed'));
+      window.setTimeout(() => stage.scrollIntoView({behavior:'smooth', block:'start'}), 120);
+    }, 650);
+  });
+
+  $('backToCover').addEventListener('click', () => {
+    stage.classList.remove('revealed');
+    window.setTimeout(() => {
+      stage.classList.remove('visible');
+      hero.classList.remove('opening');
+      envelope.classList.remove('open');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }, 400);
+  });
+
+  function unlockSecret() {
+    const normalizeSecret = value => value.normalize('NFKC').toLocaleLowerCase()
+      .replace(/[\s\u02c9\u02ca\u02c7\u02cb\u02d9]/g, '')
+      .replace(/[，,。.!！?？、·]/g, '');
+    const entered = normalizeSecret($('secretInput').value);
+    const expected = normalizeSecret(secretPhrase);
+    if (!expected) {
+      $('secretFeedback').textContent = '這封信的暗號尚未設定。';
+      return;
+    }
+    if (entered === expected) {
+      $('psNote').textContent = secretMessage;
+      $('psNote').classList.add('show');
+      $('secretFeedback').textContent = '原來你還記得。';
+      $('secretInput').disabled = true;
+      $('secretUnlock').disabled = true;
+    } else {
+      $('secretFeedback').textContent = '好像不是這個暗號，再想想。';
+      $('secretInput').focus();
+    }
+  }
+  $('secretUnlock').addEventListener('click', unlockSecret);
+  $('secretInput').addEventListener('keydown', event => {
+    if (event.key === 'Enter') unlockSecret();
+  });
+
+  document.querySelectorAll('.zhuyin-pad [data-key]').forEach(button => {
+    button.addEventListener('click', () => {
+      const input = $('secretInput');
+      const key = button.dataset.key;
+      if (input.disabled) return;
+      if (key === 'clear') input.value = '';
+      else if (key === 'backspace') input.value = Array.from(input.value).slice(0, -1).join('');
+      else input.value += key;
+    });
+  });
+
+  musicButton.addEventListener('click', () => {
+    if (audio.paused) audio.play().catch(() => { musicLabel.textContent = '音樂暫時無法播放'; });
+    else audio.pause();
+  });
+  audio.addEventListener('play', () => { musicButton.classList.add('playing'); musicLabel.textContent = '正在播放音樂'; });
+  audio.addEventListener('pause', () => { musicButton.classList.remove('playing'); musicLabel.textContent = '播放背景音樂'; });
+  audio.addEventListener('error', () => { musicLabel.textContent = '音樂載入失敗'; });
+
+  // Parse LRC-style timestamps. Bilingual lines use: Japanese ||| Traditional Chinese.
+  function parseLrc(source) {
+    const entries = [];
+    const timestampPattern = /\[(\d{1,2}):(\d{2})(?:[.]([0-9]{1,3}))?\]/g;
+    for (const rawLine of String(source || '').split(/\r?\n/)) {
+      const matches = [...rawLine.matchAll(timestampPattern)];
+      if (!matches.length) continue;
+      const text = rawLine.replace(timestampPattern, '').trim();
+      const parts = text.split('|||');
+      const ja = (parts[0] || '').trim();
+      const zh = (parts.length > 1 ? parts.slice(1).join('|||') : '').trim();
+      for (const match of matches) {
+        const minutes = Number(match[1]);
+        const seconds = Number(match[2]);
+        const fractionText = match[3] || '0';
+        const milliseconds = Number((fractionText + '00').slice(0, 3));
+        entries.push({ time: minutes * 60 + seconds + milliseconds / 1000, ja, zh, text });
+      }
+    }
+    return entries.sort((a, b) => a.time - b.time);
+  }
+
+  function showCaption(item) {
+    if (captionHideTimer) clearTimeout(captionHideTimer);
+    captionHideTimer = null;
+    const signature = `${item.ja || ''}|||${item.zh || ''}`;
+    if (activeCaptionText === signature && !caption.classList.contains('hidden')) return;
+    activeCaptionText = signature;
+    caption.replaceChildren();
+    if (item.ja && item.zh) {
+      const jaNode = document.createElement('div');
+      jaNode.className = 'caption-ja';
+      jaNode.textContent = item.ja;
+      const zhNode = document.createElement('div');
+      zhNode.className = 'caption-zh';
+      zhNode.textContent = item.zh;
+      caption.append(jaNode, zhNode);
+    } else if (item.ja || item.zh) {
+      const single = document.createElement('div');
+      single.className = 'caption-single';
+      single.textContent = item.ja || item.zh;
+      caption.append(single);
+    }
+    caption.classList.remove('hidden');
+    requestAnimationFrame(() => caption.classList.add('show'));
+  }
+  function hideCaption() {
+    if (captionHideTimer) clearTimeout(captionHideTimer);
+    activeCaptionText = '';
+    caption.classList.remove('show');
+    captionHideTimer = setTimeout(() => caption.classList.add('hidden'), 850);
+  }
+  function updateTimedCaption() {
+    if (!captionVisible || timedCaptions.length === 0) {
+      hideCaption();
+      return;
+    }
+    const currentTime = audio.currentTime || 0;
+    let active = null;
+    for (const item of timedCaptions) {
+      if (item.time <= currentTime + 0.03) active = item;
+      else break;
+    }
+    if (active && (active.ja || active.zh)) showCaption(active);
+    else hideCaption();
+  }
+  audio.addEventListener('timeupdate', updateTimedCaption);
+  audio.addEventListener('seeked', updateTimedCaption);
+  audio.addEventListener('loadedmetadata', updateTimedCaption);
+  audio.addEventListener('play', updateTimedCaption);
+
+  $('captionToggle').addEventListener('click', () => {
+    captionVisible = !captionVisible;
+    $('captionToggle').classList.toggle('active', captionVisible);
+    if (captionVisible) updateTimedCaption();
+    else hideCaption();
+  });
+  function startCaptionsForReading() {
+    if (!timedCaptions.length) return;
+    captionVisible = true;
+    $('captionToggle').classList.add('active');
+    updateTimedCaption();
+  }
+  // Show the matching line as soon as the letter opens and music starts.
+  $('openLetter').addEventListener('click', () => {
+    window.setTimeout(startCaptionsForReading, 1550);
+  }, {once:true});
+
+  const creatorMode = document.body.classList.contains('creator-mode');
+  if (creatorMode) {
+    const panel = $('creatorPanel');
+    const toggle = $('creatorToggle');
+    $('creatorCaptions').value = config.captionsLrc || '';
+    $('creatorLyricsDraft').value = $('creatorLyricsDraft').value.trim();
+    $('creatorSecretPhrase').value = secretPhrase;
+    $('creatorSecretMessage').value = secretMessage;
+    panel.classList.add('open');
+    $('creatorBody').value = config.body || '';
+    $('creatorRecipientName').value = config.recipientName || '你';
+    $('creatorSignature').value = config.signature || '你的名字';
+
+    const lyricDraft = $('creatorLyricsDraft');
+    const captionsField = $('creatorCaptions');
+    const timelineSeek = $('timelineSeek');
+    const timelineTime = $('timelineCurrentTime');
+    const markCount = $('timelineMarkCount');
+    const nextLineLabel = $('timelineNextLine');
+
+    function parseDraftLines() {
+      return lyricDraft.value.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
+        const parts = line.split('|||');
+        return { ja: (parts[0] || '').trim(), zh: (parts.slice(1).join('|||') || '').trim() };
+      });
+    }
+    function formatLrcTime(seconds) {
+      const total = Math.max(0, seconds);
+      const minutes = Math.floor(total / 60);
+      const wholeSeconds = Math.floor(total % 60);
+      const centiseconds = Math.floor((total - Math.floor(total)) * 100);
+      return `[${String(minutes).padStart(2,'0')}:${String(wholeSeconds).padStart(2,'0')}.${String(centiseconds).padStart(2,'0')}]`;
+    }
+    function markedCaptionCount() {
+      return parseLrc(captionsField.value).filter(item => item.ja || item.zh).length;
+    }
+    function updateTimelineTools() {
+      const rows = parseDraftLines();
+      const count = markedCaptionCount();
+      markCount.textContent = `${count} / ${rows.length} 句`;
+      if (count < rows.length) {
+        const next = rows[count];
+        nextLineLabel.textContent = next ? `下一句（第 ${count + 1} 句）：${next.ja}` : '請先在上方貼入日文與中文歌詞。';
+        $('timelineMark').disabled = !next || !Number.isFinite(audio.currentTime);
+      } else {
+        nextLineLabel.textContent = '38 句已全部標記。可播放檢查，或手動微調下方時間軸。';
+        $('timelineMark').disabled = true;
+      }
+    }
+    function updateAudioClock() {
+      const t = audio.currentTime || 0;
+      timelineTime.textContent = formatLrcTime(t).slice(1, -1);
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        timelineSeek.max = String(audio.duration);
+        timelineSeek.value = String(t);
+      }
+    }
+    $('timelinePlay').addEventListener('click', () => {
+      if (audio.paused) audio.play().catch(() => { $('creatorStatus').textContent = '音樂無法播放，請確認 background.mp3 與設定頁位於同一資料夾。'; });
+      else audio.pause();
+    });
+    $('timelineMark').addEventListener('click', () => {
+      const rows = parseDraftLines();
+      const count = markedCaptionCount();
+      const row = rows[count];
+      if (!row) return;
+      if (!row.ja && !row.zh) {
+        $('creatorStatus').textContent = '第 ' + (count + 1) + ' 句缺少字幕文字，請檢查草稿格式。';
+        return;
+      }
+      const timestamp = formatLrcTime(audio.currentTime || 0);
+      const lrcLine = `${timestamp} ${row.ja} ||| ${row.zh}`;
+      captionsField.value = captionsField.value.trim() ? captionsField.value.trimEnd() + '\n' + lrcLine : lrcLine;
+      timedCaptions = parseLrc(captionsField.value);
+      updateTimelineTools();
+      $('creatorStatus').textContent = `已標記第 ${count + 1} 句：${timestamp}。繼續聽下一句，出現時再按一次。`;
+    });
+    $('timelineUndo').addEventListener('click', () => {
+      const lines = captionsField.value.split(/\r?\n/).filter(Boolean);
+      for (let i = lines.length - 1; i >= 0; i--) {
+        if (/\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]/.test(lines[i]) && lines[i].replace(/\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]/g, '').trim()) {
+          lines.splice(i, 1); break;
+        }
+      }
+      captionsField.value = lines.join('\n');
+      timedCaptions = parseLrc(captionsField.value);
+      updateTimelineTools();
+      $('creatorStatus').textContent = '已復原上一句時間標記。';
+    });
+    $('timelineReset').addEventListener('click', () => {
+      captionsField.value = '';
+      timedCaptions = [];
+      updateTimelineTools();
+      $('creatorStatus').textContent = '時間軸已清空，可以從頭重新標記。';
+    });
+    timelineSeek.addEventListener('input', () => {
+      audio.currentTime = Number(timelineSeek.value);
+      updateAudioClock();
+      updateTimedCaption();
+    });
+    audio.addEventListener('timeupdate', updateAudioClock);
+    audio.addEventListener('loadedmetadata', updateAudioClock);
+    audio.addEventListener('play', () => { $('timelinePlay').textContent = '暫停音樂'; });
+    audio.addEventListener('pause', () => { $('timelinePlay').textContent = '播放音樂'; });
+    captionsField.addEventListener('input', () => { timedCaptions = parseLrc(captionsField.value); updateTimelineTools(); });
+    lyricDraft.addEventListener('input', updateTimelineTools);
+    updateAudioClock();
+    updateTimelineTools();
+
+    toggle.addEventListener('click', () => panel.classList.toggle('open'));
+    $('creatorClose').addEventListener('click', () => panel.classList.remove('open'));
+
+    function applyCreatorSettings() {
+      const bodyText = $('creatorBody').value.trim();
+      const recipientName = $('creatorRecipientName').value.trim() || '你';
+      const signature = $('creatorSignature').value.trim() || '你的名字';
+      const captionsLrc = $('creatorCaptions').value.trim();
+      timedCaptions = parseLrc(captionsLrc);
+      secretPhrase = $('creatorSecretPhrase').value.trim();
+      secretMessage = $('creatorSecretMessage').value.trim();
+      config = { recipientName, body: bodyText, signature, secretPhrase, secretMessage, captionsLrc };
+      configNode.textContent = JSON.stringify(config, null, 2);
+      $('coverTitle').textContent = `給${recipientName}的一封信`;
+      $('letterGreeting').textContent = `親愛的${recipientName}`;
+      $('letterBody').textContent = bodyText || BODY_PLACEHOLDER;
+      $('signatureName').textContent = signature;
+      activeCaptionText = '';
+      if (captionVisible) updateTimedCaption();
+      const captionStatus = captionsLrc && timedCaptions.length === 0
+        ? '字幕時間軸格式似乎不正確，請檢查是否使用 [00:12.50] 日文 ||| 中文。'
+        : (timedCaptions.length ? `已載入 ${timedCaptions.length} 個字幕時間點。` : '尚未加入時間軸字幕。');
+      $('creatorStatus').textContent = (bodyText
+        ? '正文與其他設定已套用。'
+        : '其他設定已套用；記得貼上正文。') + ' ' + captionStatus + ' 可以點開信件預覽。'
+    }
+    $('creatorApply').addEventListener('click', applyCreatorSettings);
+    $('creatorExport').addEventListener('click', () => {
+      applyCreatorSettings();
+      if (!$('creatorBody').value.trim()) {
+        $('creatorStatus').textContent = '尚未填入信件正文，請先貼上文章再匯出。';
+        $('creatorBody').focus();
+        return;
+      }
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('body').classList.remove('creator-mode');
+      const clonePanel = clone.querySelector('#creatorPanel');
+      if (clonePanel) clonePanel.remove();
+      const cloneToggle = clone.querySelector('#creatorToggle');
+      if (cloneToggle) cloneToggle.remove();
+      const cloneBody = clone.querySelector('#letterBody');
+      if (cloneBody) cloneBody.textContent = config.body;
+      const cloneSignature = clone.querySelector('#signatureName');
+      if (cloneSignature) cloneSignature.textContent = config.signature;
+      const cloneCoverTitle = clone.querySelector('#coverTitle');
+      if (cloneCoverTitle) cloneCoverTitle.textContent = `給${config.recipientName || '你'}的一封信`;
+      const cloneGreeting = clone.querySelector('#letterGreeting');
+      if (cloneGreeting) cloneGreeting.textContent = `親愛的${config.recipientName || '你'}`;
+      clone.querySelector('#letterConfig').textContent = JSON.stringify(config, null, 2);
+      const finalHtml = '<!doctype html>\n' + clone.outerHTML;
+      const blob = new Blob([finalHtml], {type:'text/html;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'christmas_letter_ready.html';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      $('creatorStatus').textContent = '寄送版已匯出。請將它與 background.mp3 放在同一資料夾；正文、署名及日中雙語時間軸字幕已寫入匯出檔案。';
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? (window.scrollY / max) * 100 : 0;
+    $('scrollProgress').style.width = progress + '%';
+  }, {passive:true});
+
+  // Gentle snowfall; automatically reduced for users who prefer less motion.
+  const canvas = $('snow');
+  const ctx = canvas.getContext('2d');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let flakes = [];
+  let width = 0, height = 0, raf = null;
+  function resizeSnow() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth; height = window.innerHeight;
+    canvas.width = width * dpr; canvas.height = height * dpr;
+    canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    flakes = Array.from({length: Math.min(148, Math.floor(width / 7.8))}, () => ({
+      x: Math.random()*width, y: Math.random()*height,
+      r: Math.random()*1.8+.35, speed: Math.random()*.42+.12,
+      drift: (Math.random()-.5)*.28, alpha: Math.random()*.48+.14
+    }));
+  }
+  function drawSnow() {
+    ctx.clearRect(0,0,width,height);
+    for (const f of flakes) {
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(238,239,232,${f.alpha})`; ctx.fill();
+      f.y += f.speed; f.x += f.drift;
+      if (f.y > height + 4) { f.y = -4; f.x = Math.random()*width; }
+      if (f.x < -5) f.x = width+5; if (f.x > width+5) f.x = -5;
+    }
+    raf = requestAnimationFrame(drawSnow);
+  }
+  resizeSnow();
+  if (!reduced) drawSnow();
+  window.addEventListener('resize', resizeSnow, {passive:true});
+  window.addEventListener('beforeunload', () => {
+    if (raf) cancelAnimationFrame(raf);
+  });
+})();
+</script>
+
+
+</body></html>
